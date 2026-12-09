@@ -3,6 +3,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -10,12 +11,17 @@ import kotlin.random.Random
 
 @Composable
 fun App() {
-    MaterialTheme {
+    MaterialTheme(
+        colorScheme = lightColorScheme() // إجبار الوضع الفاتح
+    ) {
         var minText by remember { mutableStateOf("1") }
         var maxText by remember { mutableStateOf("100") }
         var result by remember { mutableStateOf<Int?>(null) }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Color.White // خلفية بيضاء
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -26,7 +32,8 @@ fun App() {
                 Text(
                     text = "🎲 الرقم العشوائي",
                     fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black // نص أسود
                 )
 
                 Spacer(Modifier.height(32.dp))
@@ -53,7 +60,8 @@ fun App() {
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 16.dp)
+                            .padding(vertical = 16.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFE0E0E0)) // خلفية رمادية فاتحة للبطاقة
                     ) {
                         Box(
                             modifier = Modifier
@@ -64,7 +72,8 @@ fun App() {
                             Text(
                                 text = it.toString(),
                                 fontSize = 72.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black // نص أسود
                             )
                         }
                     }
